@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* ========================================
+   SECDEP Brand Theme — Tailwind CSS v4
+   ======================================== */
+
+@theme inline {
+  /* Brand Colors */
+  --color-primary: #4A9BD9;
+  --color-primary-dark: #2D6EA0;
+  --color-primary-light: #7BB8E5;
+  --color-secondary: #2D6B3F;
+  --color-secondary-light: #3A8F54;
+  --color-secondary-dark: #1E4D2D;
+  --color-accent: #D4A843;
+  --color-accent-light: #E8C56A;
+  --color-accent-dark: #B88E2F;
+
+  /* Neutrals */
+  --color-neutral-50: #F8FAFB;
+  --color-neutral-100: #EFF3F5;
+  --color-neutral-200: #DDE4E8;
+  --color-neutral-300: #BCC7CE;
+  --color-neutral-400: #8E9DAA;
+  --color-neutral-500: #64788A;
+  --color-neutral-600: #4A5C6B;
+  --color-neutral-700: #374956;
+  --color-neutral-800: #252F38;
+  --color-neutral-900: #1A1F2B;
+
+  /* Fonts */
+  --font-heading: var(--font-outfit);
+  --font-body: var(--font-inter);
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-fade-in-up: fade-in-up 0.6s ease-out forwards;
+  --animate-fade-in-down: fade-in-down 0.5s ease-out forwards;
+  --animate-slide-in-left: slide-in-left 0.6s ease-out forwards;
+  --animate-slide-in-right: slide-in-right 0.6s ease-out forwards;
+  --animate-scale-in: scale-in 0.4s ease-out forwards;
+  --animate-count-up: count-up 2s ease-out forwards;
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+}
+
+/* ========================================
+   Keyframes
+   ======================================== */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+
+:root {
+  --background: #ffffff;
+  --foreground: #1A1F2B;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(26, 31, 43, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-brand {
+  background: linear-gradient(135deg, #4A9BD9 0%, #2D6B3F 50%, #D4A843 100%);
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, #2D6EA0 0%, #4A9BD9 40%, #3A8F54 100%);
+}
+
+.gradient-hero-modern {
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(74, 155, 217, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(45, 107, 63, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 60% 80%, rgba(212, 168, 67, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #1A1F2B 0%, #252F38 100%);
+}
+
+.gradient-cta {
+  background: linear-gradient(135deg, #2D6B3F 0%, #D4A843 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #4A9BD9, #D4A843);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(74, 155, 217, 0.3);
+  color: #1A1F2B;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid #4A9BD9;
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BCC7CE;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8E9DAA;
+}
