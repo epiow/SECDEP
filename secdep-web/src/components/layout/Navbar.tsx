@@ -15,14 +15,70 @@ interface NavbarProps {
 export default function Navbar({ variant = "default", activeRoute }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
   const { locale, setLocale, dict } = useLanguage();
 
   useEffect(() => {
+    const sectionIds = ["hero", "mission", "services", "contact"];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      // Scroll to bottom fallback
+      const scrollHeight = document.documentElement.scrollHeight;
+      const clientHeight = document.documentElement.clientHeight;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      
+      if (scrollTop + clientHeight >= scrollHeight - 20) {
+        const lastEl = elements[elements.length - 1];
+        if (lastEl) {
+          setActiveSection(lastEl.id);
+        }
+      } else if (scrollTop === 0) {
+        const firstEl = elements[0];
+        if (firstEl) {
+          setActiveSection(firstEl.id);
+        }
+      }
     };
+
+    const observerOptions = {
+      root: null,
+      rootMargin: "-25% 0px -55% 0px",
+      threshold: 0,
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      // Avoid overriding bottom-scrolled state if we are indeed near the bottom
+      const scrollHeight = document.documentElement.scrollHeight;
+      const clientHeight = document.documentElement.clientHeight;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const isAtBottom = scrollTop + clientHeight >= scrollHeight - 20;
+
+      if (isAtBottom) return;
+
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    elements.forEach((el) => observer.observe(el));
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    
+    // Run once on mount to set initial states
+    handleScroll();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const navBg =
@@ -86,15 +142,32 @@ export default function Navbar({ variant = "default", activeRoute }: NavbarProps
 
             {/* Desktop Nav */}
             <div className="hidden md:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-primary/10 ${textColor} hover:text-primary`}
-                >
-                  {link.label}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const targetId = link.href.replace("#", "");
+                const isActive = activeSection === targetId;
+
+                const activeStyle =
+                  variant === "transparent" && !isScrolled
+                    ? "text-white bg-white/20 font-semibold shadow-sm"
+                    : "text-primary bg-primary/10 font-semibold";
+
+                const inactiveStyle =
+                  variant === "transparent" && !isScrolled
+                    ? "text-white/80 hover:text-white hover:bg-white/10 font-medium"
+                    : `${textColor} hover:text-primary hover:bg-primary/5 font-medium`;
+
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className={`px-4 py-2 rounded-lg text-sm transition-all duration-200 ${
+                      isActive ? activeStyle : inactiveStyle
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
 
               {/* Language Toggle */}
               <div className="ml-4 flex items-center gap-1 bg-neutral-100/50 backdrop-blur-md rounded-xl p-1 border border-white/20">
@@ -216,16 +289,25 @@ export default function Navbar({ variant = "default", activeRoute }: NavbarProps
               </div>
             </div>
 
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="px-4 py-3 rounded-xl text-neutral-700 font-medium hover:bg-primary/5 hover:text-primary transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const targetId = link.href.replace("#", "");
+              const isActive = activeSection === targetId;
+
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`px-4 py-3 rounded-xl transition-all duration-200 ${
+                    isActive
+                      ? "text-primary bg-primary/10 font-bold shadow-sm"
+                      : "text-neutral-700 font-medium hover:bg-primary/5 hover:text-primary"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
 
             <hr className="my-4 border-neutral-200" />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, startTransition } from "react";
 import { Locale, dictionaries } from "./dictionaries";
 
 type Dictionary = typeof dictionaries.en;
@@ -20,7 +20,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const savedLocale = localStorage.getItem("secdep-locale") as Locale;
     if (savedLocale && (savedLocale === "en" || savedLocale === "hil")) {
-      setLocaleState(savedLocale);
+      startTransition(() => {
+        setLocaleState(savedLocale);
+      });
     }
   }, []);
 

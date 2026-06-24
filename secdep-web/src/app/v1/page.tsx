@@ -15,8 +15,6 @@ import {
   VALUES,
   TIMELINE_EVENTS,
   IMPACT_STATS,
-  SITE_FULL_NAME,
-  SITE_NAME,
 } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
